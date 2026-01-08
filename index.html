@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity – Modern SaaS for Enterprise Growth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT STYLES
+           ============================================ */
+        :root {
+            --color-primary: #6366f1;
+            --color-primary-light: #818cf8;
+            --color-primary-dark: #4f46e5;
+            --color-accent: #ec4899;
+            --color-accent-light: #f472b6;
+            --color-secondary: #06b6d4;
+            --color-tertiary: #8b5cf6;
+            --color-quaternary: #f59e0b;
+            --color-background: #ffffff;
+            --color-surface: #f9fafb;
+            --color-border: #e5e7eb;
+            --color-text-primary: #111827;
+            --color-text-secondary: #6b7280;
+            --color-text-light: #9ca3af;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            --spacing-3xl: 6rem;
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-primary);
+            background-color: var(--color-background);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--color-primary-dark);
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           NAVBAR
+           ============================================ */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-md) 0;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+            flex: 1;
+            margin-left: var(--spacing-xl);
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 0 var(--spacing-md);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3xl);
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.5;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--color-surface);
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-border);
+            color: var(--color-primary-dark);
+        }
+
+        .hero-mock {
+            background: linear-gradient(135deg, var(--color-surface), #f3f4f6);
+            border-radius: var(--border-radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .mock-header {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .mock-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-border);
+        }
+
+        .mock-dot:nth-child(1) {
+            background: #ef4444;
+        }
+
+        .mock-dot:nth-child(2) {
+            background: #f59e0b;
+        }
+
+        .mock-dot:nth-child(3) {
+            background: #10b981;
+        }
+
+        .mock-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .mock-card {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--color-border);
+        }
+
+        .mock-card-title {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mock-card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-mock {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: var(--spacing-2xl) 0;
+            }
+
+            .hero-content h1 {
+                font-size: 1.875rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ============================================
+           SOCIAL PROOF SECTION
+           ============================================ */
+        .social-proof {
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(139, 92, 246, 0.08));
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .social-proof-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .social-proof-label {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .logo-grid {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xl);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 40px;
+            background: white;
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .credibility-statement {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (max-width: 768px) {
+            .logo-grid {
+                gap: var(--spacing-md);
+            }
+
+            .logo-placeholder {
+                width: 100px;
+                height: 35px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* ============================================
+           PROBLEM → SOLUTION SECTION
+           ============================================ */
+        .problem-solution {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .problem-solution-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3xl);
+            align-items: center;
+        }
+
+        .problem-column {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .problem-item {
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(244, 114, 182, 0.06));
+            border-radius: var(--border-radius-lg);
+            border-left: 4px solid #ef4444;
+        }
+
+        .problem-item-title {
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .problem-item-text {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .solution-item {
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.1));
+            border-radius: var(--border-radius-lg);
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .solution-item-title {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .solution-item-text {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-xl);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .problem-solution {
+                padding: var(--spacing-2xl) 0;
+            }
+        }
+
+        /* ============================================
+           FEATURES SECTION
+           ============================================ */
+        .features {
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fef3c7 100%);
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .feature-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            border: 2px solid var(--color-border);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:nth-child(1) { border-color: #6366f1; }
+        .feature-card:nth-child(2) { border-color: #06b6d4; }
+        .feature-card:nth-child(3) { border-color: #8b5cf6; }
+        .feature-card:nth-child(4) { border-color: #ec4899; }
+        .feature-card:nth-child(5) { border-color: #f59e0b; }
+        .feature-card:nth-child(6) { border-color: #10b981; }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .feature-description {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                padding: var(--spacing-2xl) 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .feature-card {
+                padding: var(--spacing-lg);
+            }
+        }
+
+        /* ============================================
+           HOW IT WORKS SECTION
+           ============================================ */
+        .how-it-works {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .how-it-works-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .step-card {
+            position: relative;
+            padding: var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-surface), white);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .step-description {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .how-it-works {
+                padding: var(--spacing-2xl) 0;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* ============================================
+           BENEFITS BY ROLE SECTION
+           ============================================ */
+        .benefits {
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.08), rgba(99, 102, 241, 0.08));
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .role-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            border: 2px solid var(--color-border);
+        }
+
+        .role-card:nth-child(1) { border-color: #6366f1; }
+        .role-card:nth-child(2) { border-color: #06b6d4; }
+        .role-card:nth-child(3) { border-color: #ec4899; }
+
+        .role-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .role-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+        }
+
+        .benefits-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .benefits-list li {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            padding-left: var(--spacing-md);
+            position: relative;
+        }
+
+        .benefits-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .benefits {
+                padding: var(--spacing-2xl) 0;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-quote {
+            font-size: 0.95rem;
+            color: var(--color-text-primary);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            margin-top: auto;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: var(--color-text-primary);
+            font-size: 0.9rem;
+        }
+
+        .author-role {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonials {
+                padding: var(--spacing-2xl) 0;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* ============================================
+           PRICING SECTION
+           ============================================ */
+        .pricing {
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .pricing-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--color-primary);
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.25);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            right: var(--spacing-lg);
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .pricing-period {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .pricing-features li {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            padding-left: var(--spacing-md);
+            position: relative;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-surface);
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pricing-card.popular .pricing-cta {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            border: none;
+        }
+
+        .pricing-cta:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pricing {
+                padding: var(--spacing-2xl) 0;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* ============================================
+           FINAL CTA SECTION
+           ============================================ */
+        .final-cta {
+            padding: var(--spacing-3xl) var(--spacing-lg);
+            background: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #ec4899 100%);
+            text-align: center;
+        }
+
+        .final-cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .final-cta-subheading {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .final-cta-btn {
+            background: white;
+            color: var(--color-primary);
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .final-cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            color: var(--color-primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            .final-cta {
+                padding: var(--spacing-2xl) var(--spacing-lg);
+            }
+
+            .final-cta h2 {
+                font-size: 1.5rem;
+            }
+
+            .final-cta-subheading {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--color-text-primary);
+            color: rgba(255, 255, 255, 0.8);
+            padding: var(--spacing-3xl) 0 var(--spacing-lg);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--spacing-md);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-description {
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: var(--spacing-2xl) 0 var(--spacing-lg);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .footer-divider {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         NAVBAR
+         ============================================ -->
+    <nav>
+        <div class="navbar-container">
+            <div class="logo">Velocity</div>
+            <ul class="nav-links">
+                <li><a href="#product">Product</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#docs">Docs</a></li>
+                <li><a href="#company">Company</a></li>
+            </ul>
+            <button class="nav-cta">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Move Faster. Sell Smarter. Scale Infinitely.</h1>
+                <p class="hero-subheadline">Enterprise-grade sales acceleration for B2B teams. Close deals 3x faster with intelligent automation and real-time insights.</p>
+                
+                <div class="hero-cta-group">
+                    <button class="btn btn-primary">Get Started Free</button>
+                    <button class="btn btn-secondary">Watch Demo</button>
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--color-text-light);">✓ 14-day free trial. No credit card required. Setup in 5 minutes.</p>
+            </div>
+
+            <div class="hero-mock">
+                <div class="mock-header">
+                    <div class="mock-dot"></div>
+                    <div class="mock-dot"></div>
+                    <div class="mock-dot"></div>
+                </div>
+                <div class="mock-content">
+                    <div class="mock-card">
+                        <div class="mock-card-title">Revenue</div>
+                        <div class="mock-card-value">$2.4M</div>
+                    </div>
+                    <div class="mock-card">
+                        <div class="mock-card-title">Pipeline</div>
+                        <div class="mock-card-value">$8.1M</div>
+                    </div>
+                    <div class="mock-card">
+                        <div class="mock-card-title">Close Rate</div>
+                        <div class="mock-card-value">34%</div>
+                    </div>
+                    <div class="mock-card">
+                        <div class="mock-card-title">Win Time</div>
+                        <div class="mock-card-value">18d</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SOCIAL PROOF
+         ============================================ -->
+    <section class="social-proof">
+        <div class="social-proof-container">
+            <div class="social-proof-label">Trusted by 500+ Companies</div>
+            <div class="logo-grid">
+                <div class="logo-placeholder">Notion</div>
+                <div class="logo-placeholder">Figma</div>
+                <div class="logo-placeholder">Stripe</div>
+                <div class="logo-placeholder">Slack</div>
+                <div class="logo-placeholder">Airtable</div>
+            </div>
+            <p class="credibility-statement">Used by sales teams at Series A–D startups and Fortune 500 companies.</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROBLEM → SOLUTION SECTION
+         ============================================ -->
+    <section class="problem-solution">
+        <div class="problem-solution-container">
+            <div class="section-header">
+                <h2 class="section-title">The Velocity Difference</h2>
+                <p class="section-subtitle">Modern sales teams need modern tools. We replace your legacy stack with intelligence.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-column">
+                    <div class="problem-item">
+                        <div class="problem-item-title">Manual data entry</div>
+                        <div class="problem-item-text">Reps spend 30% of their time in CRM admin, not selling.</div>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-item-title">Lost deal momentum</div>
+                        <div class="problem-item-text">No visibility into why deals stall. No intervention until it's too late.</div>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-item-title">Siloed insights</div>
+                        <div class="problem-item-text">Sales, marketing, and product teams don't share data or context.</div>
+                    </div>
+                </div>
+
+                <div class="problem-column">
+                    <div class="solution-item">
+                        <div class="solution-item-title">Instant automation</div>
+                        <div class="solution-item-text">Auto-capture emails, calls, and meetings. CRM stays fresh without manual lift.</div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-item-title">AI-powered signals</div>
+                        <div class="solution-item-text">Detect buyer intent, risk scores, and next best actions in real time.</div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-item-title">Unified intelligence</div>
+                        <div class="solution-item-text">One source of truth for buyer interactions across all teams and channels.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FEATURES SECTION
+         ============================================ -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2 class="section-title">Core Features</h2>
+                <p class="section-subtitle">Everything your team needs, nothing you don't.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">AI Deal Scoring</h3>
+                    <p class="feature-description">Automatically rank deals by win probability and revenue impact.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📧</span>
+                    <h3 class="feature-title">Email Integration</h3>
+                    <p class="feature-description">Sync emails, calendar, and documents without friction or privacy concerns.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3 class="feature-title">Real-time Dashboards</h3>
+                    <p class="feature-description">Visual pipeline health, forecast accuracy, and team performance at a glance.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔔</span>
+                    <h3 class="feature-title">Smart Alerts</h3>
+                    <p class="feature-description">Get notified when deals need attention—before they slip away.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔗</span>
+                    <h3 class="feature-title">Native Integrations</h3>
+                    <p class="feature-description">Connect to Salesforce, Hubspot, Slack, Teams, and 100+ business apps.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🛡️</span>
+                    <h3 class="feature-title">Enterprise Security</h3>
+                    <p class="feature-description">SOC2, GDPR, HIPAA certified. Data encrypted at rest and in transit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HOW IT WORKS SECTION
+         ============================================ -->
+    <section class="how-it-works">
+        <div class="how-it-works-container">
+            <div class="section-header">
+                <h2 class="section-title">Three Steps to Faster Deals</h2>
+                <p class="section-subtitle">Get up and running in less than an hour.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Connect Your CRM</h3>
+                    <p class="step-description">Authorize Salesforce or HubSpot. Velocity reads historical data but never writes without permission.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Invite Your Team</h3>
+                    <p class="step-description">Add reps, managers, and execs with role-based permissions. Training takes 15 minutes.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Start Winning</h3>
+                    <p class="step-description">AI learns your sales process immediately. Insights and recommendations appear within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         BENEFITS BY ROLE SECTION
+         ============================================ -->
+    <section class="benefits">
+        <div class="benefits-container">
+            <div class="section-header">
+                <h2 class="section-title">Built for Your Entire Sales Team</h2>
+                <p class="section-subtitle">Every role gets the tools they need to succeed.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="role-card">
+                    <div class="role-icon">👤</div>
+                    <h3 class="role-title">Sales Reps</h3>
+                    <ul class="benefits-list">
+                        <li>Focus on selling, not admin</li>
+                        <li>Clear next steps for every deal</li>
+                        <li>Win more with buyer insights</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <div class="role-icon">👨‍💼</div>
+                    <h3 class="role-title">Sales Leaders</h3>
+                    <ul class="benefits-list">
+                        <li>Real-time forecast accuracy</li>
+                        <li>Spot weak performers early</li>
+                        <li>Unblock deals with precision coaching</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <div class="role-icon">🎯</div>
+                    <h3 class="role-title">RevOps</h3>
+                    <ul class="benefits-list">
+                        <li>Data quality that fixes itself</li>
+                        <li>Full audit trail and compliance</li>
+                        <li>Reduce tools and cut SaaS spend</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS SECTION
+         ============================================ -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <h2 class="section-title">Loved by Sales Teams</h2>
+                <p class="section-subtitle">Real quotes from real customers who've transformed their sales process.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-quote">"We reduced deal research time by 80%. Our reps have more time to actually sell, and our forecast accuracy improved overnight."</p>
+                    <div class="testimonial-author">
+                        <div class="author-name">Sarah Chen</div>
+                        <div class="author-role">VP Sales, TechFlow</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-quote">"The alerts caught three deals at risk last month. We recovered all three. Velocity already paid for itself 10x over."</p>
+                    <div class="testimonial-author">
+                        <div class="author-name">Marcus Rodriguez</div>
+                        <div class="author-role">CRO, CloudScale</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-quote">"Finally, a tool that treats our data with respect. Setup took 20 minutes. Our Salesforce admins aren't buried in maintenance anymore."</p>
+                    <div class="testimonial-author">
+                        <div class="author-name">Jessica Park</div>
+                        <div class="author-role">Operations Manager, GrowthCo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRICING SECTION
+         ============================================ -->
+    <section class="pricing" id="pricing">
+        <div class="pricing-container">
+            <div class="section-header">
+                <h2 class="section-title">Simple, Transparent Pricing</h2>
+                <p class="section-subtitle">No hidden fees. No surprise charges. Pay for what you use.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Starter</h3>
+                    <div class="pricing-price">$299</div>
+                    <p class="pricing-period">per month, billed annually</p>
+                    <ul class="pricing-features">
+                        <li>Up to 5 users</li>
+                        <li>Email integration</li>
+                        <li>Basic dashboards</li>
+                        <li>Community support</li>
+                    </ul>
+                    <button class="pricing-cta">Get Started</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3 class="pricing-name">Professional</h3>
+                    <div class="pricing-price">$799</div>
+                    <p class="pricing-period">per month, billed annually</p>
+                    <ul class="pricing-features">
+                        <li>Up to 20 users</li>
+                        <li>AI deal scoring</li>
+                        <li>Advanced dashboards</li>
+                        <li>API access</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <button class="pricing-cta">Get Started</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Enterprise</h3>
+                    <div class="pricing-price">Custom</div>
+                    <p class="pricing-period">per month, annual commitment</p>
+                    <ul class="pricing-features">
+                        <li>Unlimited users</li>
+                        <li>Custom integrations</li>
+                        <li>Dedicated success manager</li>
+                        <li>SLA guarantee</li>
+                        <li>On-premise option</li>
+                    </ul>
+                    <button class="pricing-cta">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FINAL CTA SECTION
+         ============================================ -->
+    <section class="final-cta">
+        <div class="final-cta-container">
+            <h2>Ready to Transform Your Sales Process?</h2>
+            <p class="final-cta-subheading">Join hundreds of companies closing bigger deals, faster. Start free today.</p>
+            <button class="btn btn-primary final-cta-btn">Get Started Free</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Velocity</div>
+                    <p class="footer-description">Enterprise sales acceleration platform for modern revenue teams. Close deals faster with AI-powered insights.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Roadmap</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider">
+                <p class="footer-copyright">&copy; 2026 Velocity Inc. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">𝕏</a>
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">g</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
